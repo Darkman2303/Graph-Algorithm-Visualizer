@@ -64,8 +64,8 @@ public final class GraphAlgorithms {
                 double weight = g.getWeight(nearest, neighbor);
                 opCount++;
                 if (weight < 0) {
-                    System.out.println("Дейкстра не работает с отрицательными весами! Ребро (" + nearest + " -> " + neighbor + ") имеет вес " + weight);
-                    return new DijkstraResult();
+                    throw new IllegalArgumentException(
+                            "Дейкстра не работает с отрицательными весами: " + nearest + " -> " + neighbor);
                 }
                 if (dist[nearest] + weight < dist[neighbor]) {
                     dist[neighbor] = dist[nearest] + weight;
@@ -412,7 +412,7 @@ public final class GraphAlgorithms {
         }
     }
 
-    public void colorGraph(Graph g) {
+    public static void colorGraph(Graph g) {
         long opCount = 0;
         Color[] palette = {
                 Color.RED, Color.GREEN, Color.BLUE, Color.MAGENTA,
