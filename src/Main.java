@@ -22,7 +22,5 @@ public class Main {
         System.out.println("\nПуть по алгоритму Флойд занимает: " + fLength + " время работы занимал: " + (end - start) + " нс.");
         System.out.println("\nПуть по алгоритму Декстры занимает: " + dijkstraLength + " время работы занимал: " + (end1 - start1) + " нс.");
         System.out.println("\nПуть по алгоритму Форда Беллмана занимает:" + ford_bellman + " время работы занимал: " + (end2 - start2)+ " нс.");
-
-
     }
 }
