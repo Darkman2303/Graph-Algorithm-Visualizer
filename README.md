@@ -1,43 +1,41 @@
 # Graph Algorithm Visualizer
 
-A Java project for exploring graph algorithms, comparing shortest-path computations, and visualizing weighted graphs. Originally developed as a university coursework project.
+Проект на Java для изучения алгоритмов на графах. Сейчас переписывается: готовы модель графа и алгоритмы, визуализация ещё впереди.
 
-## Project status
+## Что уже есть
 
-Early development. The current entry point runs a console demonstration. A prototype Swing visualization component is included but is not yet connected to the main application.
+- Ориентированные и неориентированные взвешенные графы
+- Обход в ширину (BFS) и в глубину (DFS)
+- Кратчайшие расстояния: алгоритм Дейкстры
+- Минимальное остовное дерево: алгоритмы Прима и Краскала
+- Прим с ограничением числа рёбер на вершину (жадный, не всегда оптимальный)
 
-## Implemented algorithms
+## Пример
 
-- Dijkstra's algorithm
-- Floyd–Warshall algorithm
-- Bellman–Ford algorithm
-- Hamiltonian cycle search
-- Nearest-neighbor heuristic
-- Travelling salesman problem (branch and bound)
-- Greedy graph coloring
+```java
+Graph g = new Graph();          // неориентированный
+g.addVertex();                  // 0
+g.addVertex();                  // 1
+g.addEdge(0, 1, 4.0);
 
-The project also includes graph generation, loading weighted graphs from text files, operation counting and execution-time measurements for shortest-path algorithms.
-
-## Getting started
-
-Requirements: JDK 21 or compatible newer JDK. No external dependencies are required for the initial version.
-
-From the project root:
-
-```sh
-javac -encoding UTF-8 -d out src/*.java
-java -cp out Main
+var distances = Dijkstra.distances(g, 0);
+var tree = Kruskal.spanningTree(g);
 ```
 
-Alternatively, open the project in IntelliJ IDEA, mark `src` as a Sources Root if necessary, and run `Main.java` with the project root as the working directory.
+## Структура
 
-The demo loads `graph_data.txt` and compares the shortest-path distance from vertex 1 to vertex 99. All three algorithms return 64.0 for the included input. Execution times vary by machine and run; the current timing code is a basic demonstration, not a rigorous benchmark.
+- `src/model` — граф, вершины, рёбра
+- `src/algorithms` — алгоритмы
+- `test` — тесты (JUnit 5)
 
-## Roadmap
+## Запуск тестов
 
-- [ ] Configure Gradle and add automated tests with JUnit
-- [ ] Review and fix edge cases in graph algorithms
-- [ ] Separate the graph model, algorithms, and user interface
-- [ ] Develop an interactive JavaFX interface
-- [ ] Add step-by-step algorithm visualization
-- [ ] Improve performance measurements and documentation
+Нужны JDK 17 или новее и IntelliJ IDEA.
+Откройте проект, щёлкните правой кнопкой по папке `test` и выберите Run.
+
+## Планы
+
+- [ ] Ограничение рёбер для Краскала
+- [ ] Построение графа по координатам
+- [ ] Интерфейс на JavaFX
+- [ ] Пошаговая анимация алгоритмов
