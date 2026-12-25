@@ -40,4 +40,19 @@ public class PrimTest {
         assertThrows(IllegalArgumentException.class,
                 () -> Prim.spanningTree(g, 0));
     }
+    @Test
+    void respectsDegreeLimit() {
+        Graph g = new Graph();
+        for (int i = 0; i < 4; i++) g.addVertex();
+        g.addEdge(0, 1, 1);
+        g.addEdge(0, 2, 1);
+        g.addEdge(0, 3, 1);
+        g.addEdge(1, 2, 5);
+        g.addEdge(2, 3, 5);
+
+        var tree = Prim.spanningTree(g, 0, 2);
+
+        assertEquals(3, tree.size());
+        assertEquals(7.0, tree.stream().mapToDouble(Edge::getWeight).sum());
+    }
 }
